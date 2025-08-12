@@ -6,13 +6,16 @@ const DashboardPage = () => {
   const lansiaChartRef = useRef(null);
 
   useEffect(() => {
+    const balitaChart = balitaChartRef.current;
+    const lansiaChart = lansiaChartRef.current;
+
     // Balita Chart
-    if (balitaChartRef.current) {
-      if (balitaChartRef.current.chart) {
-        balitaChartRef.current.chart.destroy();
+    if (balitaChart) {
+      if (balitaChart.chart) {
+        balitaChart.chart.destroy();
       }
-      const balitaCtx = balitaChartRef.current.getContext('2d');
-      balitaChartRef.current.chart = new Chart(balitaCtx, {
+      const balitaCtx = balitaChart.getContext('2d');
+      balitaChart.chart = new Chart(balitaCtx, {
         type: 'bar',
         data: {
           labels: ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun'],
@@ -38,12 +41,12 @@ const DashboardPage = () => {
     }
 
     // Lansia Chart
-    if (lansiaChartRef.current) {
-      if (lansiaChartRef.current.chart) {
-        lansiaChartRef.current.chart.destroy();
+    if (lansiaChart) {
+      if (lansiaChart.chart) {
+        lansiaChart.chart.destroy();
       }
-      const lansiaCtx = lansiaChartRef.current.getContext('2d');
-      lansiaChartRef.current.chart = new Chart(lansiaCtx, {
+      const lansiaCtx = lansiaChart.getContext('2d');
+      lansiaChart.chart = new Chart(lansiaCtx, {
         type: 'doughnut',
         data: {
           labels: ['Sehat', 'Hipertensi', 'Diabetes', 'Lainnya'],
@@ -63,11 +66,11 @@ const DashboardPage = () => {
 
     // Cleanup function to destroy charts on component unmount
     return () => {
-      if (balitaChartRef.current && balitaChartRef.current.chart) {
-        balitaChartRef.current.chart.destroy();
+      if (balitaChart && balitaChart.chart) {
+        balitaChart.chart.destroy();
       }
-      if (lansiaChartRef.current && lansiaChartRef.current.chart) {
-        lansiaChartRef.current.chart.destroy();
+      if (lansiaChart && lansiaChart.chart) {
+        lansiaChart.chart.destroy();
       }
     };
   }, []); // Empty dependency array means this effect runs once on mount

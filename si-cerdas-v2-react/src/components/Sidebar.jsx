@@ -1,6 +1,11 @@
 import React from 'react';
+import { NavLink } from 'react-router-dom';
 
-const Sidebar = ({ onNavigate }) => {
+const Sidebar = ({ setPageTitle }) => {
+  const handleNavigation = (title) => {
+    setPageTitle(title);
+  };
+
   return (
     <aside className="fixed inset-y-0 left-0 bg-slate-800 text-slate-300 w-64 transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out z-30 flex flex-col">
       {/* Sidebar Header */}
@@ -10,21 +15,120 @@ const Sidebar = ({ onNavigate }) => {
       </div>
       {/* Navigation Links */}
       <nav className="flex-1 px-4 py-6 space-y-2 overflow-y-auto">
-        
-        <a href="#" onClick={() => onNavigate('page-dashboard')} className="sidebar-link flex items-center px-4 py-2.5 rounded-lg transition duration-200 hover:bg-slate-700"><i className="fas fa-chart-pie w-6 text-center"></i><span className="ml-4">Dashboard</span></a>
+        <NavLink
+          to="/dashboard"
+          className={({ isActive }) =>
+            `sidebar-link flex items-center px-4 py-2.5 rounded-lg transition duration-200 hover:bg-slate-700 ${
+              isActive ? 'bg-slate-700' : ''
+            }`
+          }
+          onClick={() => handleNavigation('Dashboard')}
+        >
+          <i className="fas fa-chart-pie w-6 text-center"></i>
+          <span className="ml-4">Dashboard</span>
+        </NavLink>
         <p className="px-4 pt-4 pb-2 text-xs font-semibold text-slate-500 uppercase">Input Data</p>
-        <a href="#" onClick={() => onNavigate('page-sigita')} className="sidebar-link flex items-center px-4 py-2.5 rounded-lg transition duration-200 hover:bg-slate-700"><i className="fas fa-baby w-6 text-center"></i><span className="ml-4">Data Balita (SiGita)</span></a>
-        <a href="#" onClick={() => onNavigate('page-sigirema')} className="sidebar-link flex items-center px-4 py-2.5 rounded-lg transition duration-200 hover:bg-slate-700"><i className="fas fa-child-reaching w-6 text-center"></i><span className="ml-4">Data Remaja (SiGirema)</span></a>
-        <a href="#" onClick={() => onNavigate('page-sigilansa')} className="sidebar-link flex items-center px-4 py-2.5 rounded-lg transition duration-200 hover:bg-slate-700"><i className="fas fa-person-cane w-6 text-center"></i><span className="ml-4">Data Lansia (SiGilansa)</span></a>
-        <a href="#" onClick={() => onNavigate('page-saraga')} className="sidebar-link flex items-center px-4 py-2.5 rounded-lg transition duration-200 hover:bg-slate-700"><i className="fas fa-users w-6 text-center"></i><span className="ml-4">Data Warga (Saraga)</span></a>
+        <NavLink
+          to="/dashboard/sigita"
+          className={({ isActive }) =>
+            `sidebar-link flex items-center px-4 py-2.5 rounded-lg transition duration-200 hover:bg-slate-700 ${
+              isActive ? 'bg-slate-700' : ''
+            }`
+          }
+          onClick={() => handleNavigation('Formulir Data Balita (SiGita)')}
+        >
+          <i className="fas fa-baby w-6 text-center"></i>
+          <span className="ml-4">Data Balita (SiGita)</span>
+        </NavLink>
+        <NavLink
+          to="/dashboard/sigirema"
+          className={({ isActive }) =>
+            `sidebar-link flex items-center px-4 py-2.5 rounded-lg transition duration-200 hover:bg-slate-700 ${
+              isActive ? 'bg-slate-700' : ''
+            }`
+          }
+          onClick={() => handleNavigation('Formulir Data Remaja (SiGirema)')}
+        >
+          <i className="fas fa-child-reaching w-6 text-center"></i>
+          <span className="ml-4">Data Remaja (SiGirema)</span>
+        </NavLink>
+        <NavLink
+          to="/dashboard/sigilansa"
+          className={({ isActive }) =>
+            `sidebar-link flex items-center px-4 py-2.5 rounded-lg transition duration-200 hover:bg-slate-700 ${
+              isActive ? 'bg-slate-700' : ''
+            }`
+          }
+          onClick={() => handleNavigation('Formulir Data Lansia (SiGilansa)')}
+        >
+          <i className="fas fa-person-cane w-6 text-center"></i>
+          <span className="ml-4">Data Lansia (SiGilansa)</span>
+        </NavLink>
+        <NavLink
+          to="/dashboard/saraga"
+          className={({ isActive }) =>
+            `sidebar-link flex items-center px-4 py-2.5 rounded-lg transition duration-200 hover:bg-slate-700 ${
+              isActive ? 'bg-slate-700' : ''
+            }`
+          }
+          onClick={() => handleNavigation('Formulir Data Warga (Saraga)')}
+        >
+          <i className="fas fa-users w-6 text-center"></i>
+          <span className="ml-4">Data Warga (Saraga)</span>
+        </NavLink>
         <p className="px-4 pt-4 pb-2 text-xs font-semibold text-slate-500 uppercase">Lainnya</p>
-        <a href="#" onClick={() => onNavigate('page-laporan')} className="sidebar-link flex items-center px-4 py-2.5 rounded-lg transition duration-200 hover:bg-slate-700"><i className="fas fa-file-alt w-6 text-center"></i><span className="ml-4">Laporan</span></a>
-        <a href="#" onClick={() => onNavigate('page-pusat-informasi')} className="sidebar-link flex items-center px-4 py-2.5 rounded-lg transition duration-200 hover:bg-slate-700"><i className="fas fa-comments w-6 text-center"></i><span className="ml-4">Tanya AI</span></a>
-        <a href="#" onClick={() => onNavigate('page-pengumuman')} className="sidebar-link flex items-center px-4 py-2.5 rounded-lg transition duration-200 hover:bg-slate-700"><i className="fas fa-bullhorn w-6 text-center"></i><span className="ml-4">Buat Pengumuman</span></a>
-        <a href="#" onClick={() => onNavigate('page-profil')} className="sidebar-link flex items-center px-4 py-2.5 rounded-lg transition duration-200 hover:bg-slate-700"><i className="fas fa-user-cog w-6 text-center"></i><span className="ml-4">Profil Admin</span></a>
+        <NavLink
+          to="/dashboard/laporan"
+          className={({ isActive }) =>
+            `sidebar-link flex items-center px-4 py-2.5 rounded-lg transition duration-200 hover:bg-slate-700 ${
+              isActive ? 'bg-slate-700' : ''
+            }`
+          }
+          onClick={() => handleNavigation('Laporan Data Kesehatan')}
+        >
+          <i className="fas fa-file-alt w-6 text-center"></i>
+          <span className="ml-4">Laporan</span>
+        </NavLink>
+        <NavLink
+          to="/dashboard/tanya-ai"
+          className={({ isActive }) =>
+            `sidebar-link flex items-center px-4 py-2.5 rounded-lg transition duration-200 hover:bg-slate-700 ${
+              isActive ? 'bg-slate-700' : ''
+            }`
+          }
+          onClick={() => handleNavigation('Tanya AI')}
+        >
+          <i className="fas fa-comments w-6 text-center"></i>
+          <span className="ml-4">Tanya AI</span>
+        </NavLink>
+        <NavLink
+          to="/dashboard/pengumuman"
+          className={({ isActive }) =>
+            `sidebar-link flex items-center px-4 py-2.5 rounded-lg transition duration-200 hover:bg-slate-700 ${
+              isActive ? 'bg-slate-700' : ''
+            }`
+          }
+          onClick={() => handleNavigation('Buat Pengumuman')}
+        >
+          <i className="fas fa-bullhorn w-6 text-center"></i>
+          <span className="ml-4">Buat Pengumuman</span>
+        </NavLink>
+        <NavLink
+          to="/dashboard/profil"
+          className={({ isActive }) =>
+            `sidebar-link flex items-center px-4 py-2.5 rounded-lg transition duration-200 hover:bg-slate-700 ${
+              isActive ? 'bg-slate-700' : ''
+            }`
+          }
+          onClick={() => handleNavigation('Profil Admin')}
+        >
+          <i className="fas fa-user-cog w-6 text-center"></i>
+          <span className="ml-4">Profil Admin</span>
+        </NavLink>
       </nav>
     </aside>
   );
 };
+
 
 export default Sidebar;

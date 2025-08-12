@@ -15,7 +15,7 @@ const Modal = ({ title, content, onClose }) => (
 );
 
 const LaporanPage = () => {
-  const [laporanData, setLaporanData] = useState([
+  const [laporanData] = useState([
     { id: 1, nama: 'Ananda Putri', kategori: 'Balita', tgl: '2025-07-15', status: 'Sehat' },
     { id: 2, nama: 'Budi Santoso', kategori: 'Lansia', tgl: '2025-07-14', status: 'Perlu Perhatian' },
     { id: 3, nama: 'Citra Lestari', kategori: 'Remaja', tgl: '2025-07-12', status: 'Anemia' },
